@@ -7,8 +7,9 @@ export const runtime = 'nodejs';
 
 const DIR = path.join(process.cwd(), 'private-downloads');
 
-export async function GET(req: Request, { params }: { params: { slug: string } }) {
-  const item = findDeliverable(params.slug);
+export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = findDeliverable(slug);
   if (!item) return new Response('Not found', { status: 404 });
 
   const url = new URL(req.url);

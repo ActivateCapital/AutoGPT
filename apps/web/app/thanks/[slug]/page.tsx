@@ -15,12 +15,14 @@ export default async function ThanksPage({
   params,
   searchParams,
 }: {
-  params: { slug: string };
-  searchParams: { session_id?: string };
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ session_id?: string | string[] }>;
 }) {
-  const item = deliverables.find((d) => d.slug === params.slug);
+  const { slug } = await params;
+  const query = await searchParams;
+  const item = deliverables.find((d) => d.slug === slug);
   if (!item) notFound();
-  const sessionId = typeof searchParams.session_id === 'string' ? searchParams.session_id : '';
+  const sessionId = typeof query.session_id === 'string' ? query.session_id : '';
   const check = await checkPurchase(item, sessionId);
 
   if (!check.ok) {
