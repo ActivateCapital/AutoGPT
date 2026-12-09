@@ -192,8 +192,13 @@ export default function Home() {
               get decisions, owned action items with deadlines, and a follow-up email
               you review and send.
             </p>
+            <p className="text-sm text-ink-soft mb-2">
+              Claude Code: add our plugin marketplace, then install it.
+            </p>
+            <pre className="text-xs bg-ink/90 text-paper rounded-md px-4 py-3 mb-3 overflow-x-auto max-w-full whitespace-pre"><code>{`/plugin marketplace add https://skills.creai.dev/marketplace.json
+/plugin install creai-meeting-actions@creai`}</code></pre>
             <p className="text-sm text-ink-soft mb-3">
-              Claude Code: unzip into <code className="text-brand font-medium">~/.claude/skills/</code>.
+              Or unzip it into <code className="text-brand font-medium">~/.claude/skills/</code>.
               That&apos;s the whole setup — and exactly how the paid skills work too.
             </p>
             <p className="text-sm text-ink-soft mb-7">
